@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signboard Admin — Редактор</title>
+    <link rel="icon" type="image/x-icon" href="/img/nornickel.ico">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-left">
+        <img src="/img/nornickel-full.png" class="header-logo" alt="Норникель">
+
+    </div>
+    <div class="header-right">
+        <span id="header-date"></span>
+        <span id="header-time"></span>
+    </div>
+</header>
+
+<div class="main-content">
+
+
+    <div class="sidebar">
+        <h2>Дисплеи</h2>
+        <div id="displays-list"></div>
+        <hr class="divider">
+
+        <h2>Экраны</h2>
+        <div id="layout-list" class="layout-list-container"></div>
+        <button class="btn btn-add-layout" id="btn-add-layout">Добавить экран</button>
+
+        <hr class="divider">
+
+        <h2>Инструменты</h2>
+        <input type="file" id="file-input" accept="image/*,video/*" class="hidden-input">
+        <input type="file" id="slideshow-file-input" accept="image/*" class="hidden-input">
+        <input type="file" id="pdf-file-input" accept="application/pdf" class="hidden-input">
+
+        <button class="btn" id="btn-add-media">Добавить медиа</button>
+        <button class="btn" id="btn-add-pdf">PDF документ</button>
+        <button class="btn" id="btn-add-slideshow">Слайдшоу</button>
+        <button class="btn" id="btn-add-note">Добавить заметку</button>
+        <button class="btn" id="btn-add-header">Добавить шапку на холст</button>
+
+        <hr class="divider">
+
+        <h2>Шаблоны</h2>
+        <select id="template-select" class="select-template">
+            <option value="" disabled selected>Выберите шаблон</option>
+        </select>
+        <button class="btn btn-primary btn-apply-template" id="btn-apply-template">Применить шаблон</button>
+
+
+        <hr class="divider">
+
+
+
+        <hr class="divider">
+        <h2>Фон экрана</h2>
+        <div class="prop-group">
+            <button class="btn" id="btn-bg-img">Фон картинкой</button>
+            <input type="file" id="bg-img-input" accept="image/*" class="hidden-input">
+        </div>
+        <div class="prop-group">
+            <button class="btn" id="btn-bg-color">Цвет фона</button>
+            <input type="color" id="bg-color-input" value="#ffffff" style="width:100%;height:32px;">
+        </div>
+        <button class="btn" id="btn-bg-none">Убрать фон</button>
+    </div>
+
+
+    <div class="workspace">
+        <div class="kiosk-container">
+            <div class="side-panel left">
+                <button class="nav-btn side-btn" id="btn-prev-layout">‹</button>
+            </div>
+            <div class="canvas-wrapper">
+                <div class="canvas-container" id="canvas"></div>
+            </div>
+            <div class="side-panel right">
+                <button class="nav-btn side-btn" id="btn-next-layout">›</button>
+            </div>
+            <div class="bottom-panel">
+                <span class="page-counter" id="page-counter">1 / 1</span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="properties">
+        <h2>Свойства</h2>
+        <p class="empty-message" id="props-empty">Выберите элемент на холсте</p>
+
+        <div id="props-block" class="props-block">
+            <div class="layer-controls">
+                <button class="btn" id="btn-layer-up">Выше</button>
+                <button class="btn" id="btn-layer-down">Ниже</button>
+            </div>
+
+            <div id="slideshow-settings" class="settings-group">
+                <div class="prop-group">
+                    <label>Время показа (сек)</label>
+                    <input type="number" id="prop-slide-duration" value="5" min="1">
+                </div>
+                <button class="btn" id="btn-add-slide">Добавить фото</button>
+                <div id="slide-list" class="slide-list-container"></div>
+            </div>
+
+            <div id="note-settings" class="settings-group">
+                <div class="prop-group">
+                    <label>Размер шрифта (px)</label>
+                    <input type="number" id="prop-note-font-size" value="20" min="8" max="72">
+                </div>
+            </div>
+
+            <div id="pdf-settings" class="settings-group">
+                <div class="prop-group">
+                    <label>Время смены страницы (сек)</label>
+                    <input type="number" id="prop-pdf-auto" value="10" min="1" max="300">
+                </div>
+            </div>
+
+
+
+            <div id="header-settings" class="settings-group">
+                <div class="prop-group">
+                    <label>Размер шрифта названия (px)</label>
+                    <input type="number" id="prop-header-title-size" value="20" min="10" max="72">
+                </div>
+                <div class="prop-group">
+                    <label>Размер шрифта часов (px)</label>
+                    <input type="number" id="prop-header-clock-size" value="14" min="10" max="72">
+                </div>
+            </div>
+
+            <div id="effects-settings" class="settings-group">
+                <div class="prop-group">
+                    <label>Готовые стили</label>
+                    <div id="preset-list" class="preset-list-container"></div>
+                    <button class="btn btn-save-preset" id="btn-save-preset">Сохранить стиль</button>
+                </div>
+                <div class="prop-group">
+                    <label>Фильтр</label>
+                    <select id="prop-filter"></select>
+                </div>
+                <div class="prop-group">
+                    <label>Обводка</label>
+                    <select id="prop-border"></select>
+                </div>
+                <div class="prop-group">
+                    <label>Тень</label>
+                    <select id="prop-shadow"></select>
+                </div>
+                <div class="prop-group">
+                    <label>Скругление (px)</label>
+                    <input type="number" id="prop-radius" value="0" min="0" max="200">
+                </div>
+            </div>
+
+            <button class="btn btn-danger" id="btn-delete">Удалить элемент</button>
+        </div>
+    </div>
+</div>
+
+<!-- Кнопка открытия панели сборок -->
+<button id="btn-builds" style="position:fixed;top:10px;right:10px;z-index:1000;padding:8px 16px;background:#007bff;color:#fff;border:none;border-radius:4px;cursor:pointer;">
+    Сборки
+</button>
+
+<!-- Панель сборок -->
+<div id="builds-panel" style="display:none;position:fixed;top:0;right:0;width:350px;height:100%;background:#fff;box-shadow:-2px 0 10px rgba(0,0,0,0.2);z-index:999;overflow-y:auto;padding:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3 style="margin:0;">Сборки</h3>
+        <button id="btn-close-builds" style="background:none;border:none;font-size:24px;cursor:pointer;">×</button>
+    </div>
+
+    <!-- Создание новой сборки -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+        <input type="text" id="new-build-name" placeholder="Название сборки"
+               style="flex:1;padding:8px;border:1px solid #ddd;border-radius:4px;">
+        <button id="btn-create-build" style="padding:8px 16px;background:#28a745;color:#fff;border:none;border-radius:4px;cursor:pointer;">
+            + Создать
+        </button>
+    </div>
+
+    <!-- Список сборок -->
+    <div id="builds-list"></div>
+
+    <hr style="margin:20px 0;">
+
+    <!-- Управление активной сборкой -->
+    <div>
+        <h4>Текущая активная сборка:</h4>
+        <div id="active-build-info" style="padding:10px;background:#f0f0f0;border-radius:4px;font-size:14px;">
+            Не выбрана
+        </div>
+        <button id="btn-publish-active" style="margin-top:10px;width:100%;padding:10px;background:#007bff;color:#fff;border:none;border-radius:4px;cursor:pointer;">
+            Опубликовать на дисплеи
+        </button>
+    </div>
+</div>
+
+
+<!-- Оверлей загрузки -->
+<div id="upload-overlay" class="upload-overlay" style="display: none;">
+    <div class="upload-box">
+        <div class="upload-text">Загрузка и обработка файла...</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+</div>
+
+
+<script type="module" th:src="@{/js/admin.js}"></script>
+</body>
+</html>
